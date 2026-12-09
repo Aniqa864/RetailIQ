@@ -1,0 +1,51 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# Temporary and local application output
+*.tmp
+*.temp
+*.bak
+*.log
+~$*
+retailiq_filtered_sales.csv
+retailiq_forecast_*.csv
+
+# Local source data may contain sensitive business information
+data/raw/
+
+# Reproducible processed data and model/report outputs
+data/processed/*.csv
+data/processed/forecasts/
+models/*.joblib
+models/feature_schema.json
+models/model_metadata.json
+reports/*.json
+reports/*.csv
+reports/figures/*.png
+
+# Mutable local SQLite demonstration database
+database/*.sqlite
+database/*.sqlite3
+database/*.db
+database/*.sqlite-*
+database/*.db-*
+
+# Operating-system files
+.DS_Store
+Thumbs.db

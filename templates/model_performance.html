@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_content %}
+<section class="page-heading">
+  <div><p class="eyebrow">CHRONOLOGICAL HOLDOUT EVALUATION</p><h1>Model Performance</h1><p class="page-description">Measured results from the saved model and seasonal-naive baseline on held-out historical data.</p></div>
+  <span class="model-badge"><i data-lucide="brain-circuit"></i> RandomForestRegressor</span>
+</section>
+<div class="page-error" id="performance-error" hidden></div>
+<section class="panel metric-context">
+  <i data-lucide="triangle-alert"></i>
+  <p>These are results on a <strong>synthetic demonstration dataset</strong>, not real retail evidence. MAPE excludes zero-demand rows. Forecast dates shown by the saved model start after its 2025-12-31 historical cutoff.</p>
+</section>
+<section class="performance-section">
+  <div class="section-title"><div><h2>Test-set metrics</h2><p>Recursive predictions; actual holdout demand is not fed back into the forecast</p></div><span id="model-config-label" class="panel-chip">Saved configuration</span></div>
+  <div class="metric-card-grid" id="test-metric-cards"><div class="loading-state">Loading actual evaluation results…</div></div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Random Forest vs seasonal naive</h2><p>Validation and test metrics, reported directly from the saved evaluation JSON</p></div></div>
+  <div class="table-wrap"><table class="data-table metric-table"><thead><tr><th>Split</th><th>Model</th><th>MAE</th><th>RMSE</th><th>MAPE</th><th>WAPE</th><th>R²</th></tr></thead><tbody id="metric-comparison-body"><tr><td colspan="7"><div class="inline-loading">Loading metrics…</div></td></tr></tbody></table></div>
+</section>
+<section class="performance-section">
+  <div class="section-title"><div><h2>Evaluation charts</h2><p>Saved charts generated during the measured model run</p></div></div>
+  <div class="chart-gallery" id="evaluation-charts"><div class="loading-state">Loading evaluation charts…</div></div>
+</section>
+<section class="panel limitation-panel">
+  <div class="panel-heading"><div><h2>How to read these results</h2><p>Evaluation scope and known limitations</p></div></div>
+  <div class="info-grid">
+    <article><h3>Chronological split</h3><p>Training, validation, and testing use distinct consecutive date ranges. Recursive validation and test predictions never consume actual demand from inside their respective holdout.</p></article>
+    <article><h3>Zero-demand handling</h3><p>MAPE is computed over non-zero actual observations only; it is null if every actual in the split is zero. WAPE uses total absolute actual demand.</p></article>
+    <article><h3>Demonstration data</h3><p>The saved scores describe generated synthetic sales. The model has not been validated on operational store data and should not be used for purchasing decisions.</p></article>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/model-performance.js') }}" defer></script>{% endblock %}

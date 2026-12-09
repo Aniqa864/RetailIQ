@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_content %}
+<section class="page-heading">
+  <div><p class="eyebrow">HISTORICAL PERFORMANCE</p><h1>Sales Analytics</h1><p class="page-description">Filter observed sales and compare product, store, category, and promotion patterns.</p></div>
+  <button class="button button-secondary" id="export-analytics" type="button"><i data-lucide="download"></i> Export filtered CSV</button>
+</section>
+<section class="panel filter-panel">
+  <div class="filter-grid">
+    <label class="field"><span>From date</span><input id="filter-start" type="date"></label>
+    <label class="field"><span>To date</span><input id="filter-end" type="date"></label>
+    <label class="field"><span>Product</span><select id="filter-product"><option value="">All products</option></select></label>
+    <label class="field"><span>Store</span><select id="filter-store"><option value="">All stores</option></select></label>
+    <label class="field"><span>Category</span><select id="filter-category"><option value="">All categories</option></select></label>
+    <div class="filter-actions"><button class="button button-primary" id="apply-analytics" type="button"><i data-lucide="filter"></i> Apply</button><button class="button button-quiet" id="reset-analytics" type="button">Reset</button></div>
+  </div>
+</section>
+<div class="loading-state" id="analytics-loading">Loading filtered historical sales…</div>
+<section class="kpi-grid kpi-grid-4">
+  <article class="kpi-card"><div class="kpi-top"><span>Filtered revenue</span><i data-lucide="wallet"></i></div><strong class="kpi-value" id="analytics-revenue">—</strong><span class="kpi-note" id="analytics-period">Apply filters to view results</span></article>
+  <article class="kpi-card"><div class="kpi-top"><span>Units sold</span><i data-lucide="package"></i></div><strong class="kpi-value" id="analytics-units">—</strong><span class="kpi-note">Sum of observed units</span></article>
+  <article class="kpi-card"><div class="kpi-top"><span>Average daily revenue</span><i data-lucide="calendar-days"></i></div><strong class="kpi-value" id="analytics-average-revenue">—</strong><span class="kpi-note">Across filtered calendar days</span></article>
+  <article class="kpi-card"><div class="kpi-top"><span>Average daily units</span><i data-lucide="chart-no-axes-column-increasing"></i></div><strong class="kpi-value" id="analytics-average-units">—</strong><span class="kpi-note">Across filtered calendar days</span></article>
+</section>
+<div class="content-grid">
+  <section class="panel panel-span-2"><div class="panel-heading"><div><h2>Daily sales trend</h2><p>Units and calculated revenue over the selected period</p></div></div><div class="chart-wrap chart-tall"><canvas id="analytics-trend" aria-label="Daily sales trend"></canvas></div><div class="empty-state" id="analytics-empty" hidden>No historical sales match these filters.</div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Revenue by product</h2><p>Highest-revenue products in this selection</p></div></div><div class="chart-wrap chart-medium"><canvas id="analytics-products"></canvas></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Revenue by store</h2><p>Store comparison for this selection</p></div></div><div class="chart-wrap chart-medium"><canvas id="analytics-stores"></canvas></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Category comparison</h2><p>Revenue contribution by category</p></div></div><div class="compact-table-wrap"><table class="data-table"><thead><tr><th>Category</th><th>Units</th><th class="align-right">Revenue</th></tr></thead><tbody id="analytics-category-body"></tbody></table></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Promotion comparison</h2><p>Observed average units per product-store day</p></div></div><div class="chart-wrap chart-medium"><canvas id="analytics-promotions"></canvas></div><p class="micro-note">Promotional association is descriptive; it does not establish a causal effect.</p></section>
+</div>
+<div class="page-error" id="analytics-error" hidden></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/analytics.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>{{ page_title }} · RetailIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('web.overview') }}" aria-label="RetailIQ overview">
+        <span class="brand-mark">R<span>i</span></span>
+        <span class="brand-copy"><strong>RetailIQ</strong><small>Forecast &amp; inventory</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link {{ 'active' if active_page == 'overview' else '' }}" href="{{ url_for('web.overview') }}">
+          <i data-lucide="layout-dashboard"></i><span>Overview</span>
+        </a>
+        <a class="nav-link {{ 'active' if active_page == 'analytics' else '' }}" href="{{ url_for('web.analytics') }}">
+          <i data-lucide="chart-no-axes-combined"></i><span>Sales Analytics</span>
+        </a>
+        <a class="nav-link {{ 'active' if active_page == 'forecast' else '' }}" href="{{ url_for('web.forecast') }}">
+          <i data-lucide="chart-spline"></i><span>Demand Forecasting</span>
+        </a>
+        <a class="nav-link {{ 'active' if active_page == 'inventory' else '' }}" href="{{ url_for('web.inventory') }}">
+          <i data-lucide="boxes"></i><span>Inventory Management</span>
+        </a>
+        <a class="nav-link {{ 'active' if active_page == 'model-performance' else '' }}" href="{{ url_for('web.model_performance') }}">
+          <i data-lucide="brain-circuit"></i><span>Model Performance</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link {{ 'active' if active_page == 'about' else '' }}" href="{{ url_for('web.about') }}">
+          <i data-lucide="info"></i><span>About Project</span>
+        </a>
+        <div class="sidebar-project">
+          <span class="project-indicator"></span>
+          <div><strong>RetailIQ Demo</strong><small>Accurate Institute of Management and Technology</small></div>
+        </div>
+        <p class="sidebar-version">Academic demonstration · v1.0</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Open navigation">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="breadcrumb"><span>RetailIQ</span><i data-lucide="chevron-right"></i><strong>{{ page_title }}</strong></div>
+        <div class="topbar-right">
+          <span class="system-status"><span class="status-dot"></span><span id="health-label">Checking system</span></span>
+          <span class="avatar" aria-label="RetailIQ project">RQ</span>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <div class="demo-banner">
+          <i data-lucide="database"></i>
+          <span><strong>Synthetic demonstration data</strong><span>Forecasts use historical sales through <b data-cutoff-date>—</b>; they are not live forecasts.</span></span>
+          <a href="{{ url_for('web.about') }}">Data notes <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        {% block page_content %}{% endblock %}
+        <footer class="page-footer">
+          <span>RetailIQ · Accurate Institute of Management and Technology</span>
+          <span>For academic demonstration only · Not purchasing advice</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='vendor/chart.umd.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block page_content %}
+<section class="page-heading">
+  <div><p class="eyebrow">RETAIL INTELLIGENCE</p><h1>Overview</h1><p class="page-description">A clear view of historical sales and current inventory records.</p></div>
+  <div class="heading-meta"><span class="meta-label">Historical cutoff</span><strong data-cutoff-date>—</strong><span class="meta-subtext">Model forecasts begin after this date</span></div>
+</section>
+<section class="kpi-grid" aria-label="Sales key performance indicators">
+  <article class="kpi-card"><div class="kpi-top"><span>Total revenue</span><i data-lucide="wallet"></i></div><strong class="kpi-value" id="kpi-revenue">—</strong><span class="kpi-note">Calculated from historical units × unit price</span></article>
+  <article class="kpi-card"><div class="kpi-top"><span>Units sold</span><i data-lucide="package-check"></i></div><strong class="kpi-value" id="kpi-units">—</strong><span class="kpi-note">Observed in the processed sales dataset</span></article>
+  <article class="kpi-card"><div class="kpi-top"><span>Products</span><i data-lucide="tag"></i></div><strong class="kpi-value" id="kpi-products">—</strong><span class="kpi-note">Distinct product records</span></article>
+  <article class="kpi-card"><div class="kpi-top"><span>Stores</span><i data-lucide="store"></i></div><strong class="kpi-value" id="kpi-stores">—</strong><span class="kpi-note">Distinct store records</span></article>
+</section>
+<div class="content-grid overview-grid">
+  <section class="panel panel-span-2">
+    <div class="panel-heading"><div><h2>Monthly sales trend</h2><p>Historical units and calculated revenue</p></div><span class="panel-chip">Historical</span></div>
+    <div class="chart-wrap chart-tall"><canvas id="overview-trend" aria-label="Monthly historical sales trend"></canvas></div>
+    <div class="loading-state" data-loading-for="overview-trend">Loading sales history…</div>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Inventory status</h2><p>Based on saved recommendations and current stock</p></div><a class="text-link" href="{{ url_for('web.inventory') }}">View inventory <i data-lucide="arrow-right"></i></a></div>
+    <div class="chart-wrap chart-medium"><canvas id="overview-inventory" aria-label="Inventory status counts"></canvas></div>
+    <p class="micro-note" id="inventory-evaluation-note">Recommendation coverage will appear here.</p>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Top products</h2><p>Ranked by calculated historical revenue</p></div><a class="text-link" href="{{ url_for('web.analytics') }}">Explore <i data-lucide="arrow-right"></i></a></div>
+    <div class="compact-table-wrap"><table class="data-table"><thead><tr><th>Product</th><th>Units</th><th class="align-right">Revenue</th></tr></thead><tbody id="top-products-body"><tr><td colspan="3"><div class="inline-loading">Loading…</div></td></tr></tbody></table></div>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Revenue by category</h2><p>Share of historical sales revenue</p></div></div>
+    <div class="chart-wrap chart-medium"><canvas id="overview-categories" aria-label="Revenue by category"></canvas></div>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Stock alerts</h2><p>Only current, evidence-backed alerts</p></div><a class="text-link" href="{{ url_for('web.inventory') }}">Open inventory <i data-lucide="arrow-right"></i></a></div>
+    <div id="stock-alerts" class="alert-list"><div class="inline-loading">Loading inventory status…</div></div>
+  </section>
+</div>
+<div class="page-error" id="overview-error" hidden></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/overview.js') }}" defer></script>{% endblock %}

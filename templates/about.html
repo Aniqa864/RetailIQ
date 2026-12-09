@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block page_content %}
+<section class="page-heading">
+  <div><p class="eyebrow">PROJECT INFORMATION</p><h1>About RetailIQ</h1><p class="page-description">An academic demonstration of retail demand forecasting and inventory decision support.</p></div>
+  <span class="project-pill"><i data-lucide="graduation-cap"></i> Student project</span>
+</section>
+<section class="about-hero panel">
+  <div class="about-hero-copy"><p class="eyebrow">RETAIL SALES FORECASTING &amp; INVENTORY OPTIMIZATION</p><h2>Make historical retail data easier to understand.</h2><p>RetailIQ combines repeatable sales preprocessing, recursive machine-learning forecasts, and a documented replenishment policy in a modular Python application.</p><div class="about-tags"><span>Python</span><span>scikit-learn</span><span>Flask</span><span>SQLite</span><span>Chart.js</span></div></div>
+  <div class="about-hero-mark" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-core"><i data-lucide="store"></i></span><span class="orbit-node node-top"><i data-lucide="chart-no-axes-combined"></i></span><span class="orbit-node node-right"><i data-lucide="boxes"></i></span><span class="orbit-node node-bottom"><i data-lucide="database"></i></span></div>
+</section>
+<div class="content-grid about-grid">
+  <section class="panel panel-span-2">
+    <div class="panel-heading"><div><h2>System architecture</h2><p>Data and prediction flow through the application</p></div></div>
+    <div class="architecture-flow">
+      <article><span class="architecture-number">01</span><i data-lucide="file-spreadsheet"></i><h3>Sales data</h3><p>Validated CSV import or labelled reproducible synthetic records.</p></article>
+      <i class="flow-arrow" data-lucide="arrow-right"></i>
+      <article><span class="architecture-number">02</span><i data-lucide="chart-no-axes-combined"></i><h3>Features &amp; model</h3><p>Leakage-free product-store features and recursive Random Forest forecasts.</p></article>
+      <i class="flow-arrow" data-lucide="arrow-right"></i>
+      <article><span class="architecture-number">03</span><i data-lucide="boxes"></i><h3>Inventory engine</h3><p>Safety stock, reorder point, EOQ, stock status, and explanations.</p></article>
+      <i class="flow-arrow" data-lucide="arrow-right"></i>
+      <article><span class="architecture-number">04</span><i data-lucide="panels-top-left"></i><h3>API &amp; dashboard</h3><p>Flask endpoints, SQLite persistence, and responsive analytics UI.</p></article>
+    </div>
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>Project team</h2><p>Accurate Institute of Management and Technology</p></div></div><div class="team-list"><article><span class="team-avatar">AS</span><div><strong>Aniqa Sayeed</strong><small>Project team</small></div></article><article><span class="team-avatar">SP</span><div><strong>Sweety Pandey</strong><small>Project team</small></div></article><article><span class="team-avatar">S</span><div><strong>Shifa</strong><small>Project team</small></div></article></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Decision formulas</h2><p>Documented inventory policy</p></div></div><div class="formula-list"><p><strong>Safety stock</strong><code>Z × σ × √lead time</code></p><p><strong>Reorder point</strong><code>Forecasted lead-time demand + safety stock</code></p><p><strong>EOQ</strong><code>√(2 × annual demand × order cost ÷ holding cost)</code></p><p><strong>Inventory position</strong><code>On-hand + on-order − backorders</code></p></div><a class="text-link" href="{{ url_for('web.inventory') }}">Inventory policy details <i data-lucide="arrow-right"></i></a></section>
+  <section class="panel panel-span-2"><div class="panel-heading"><div><h2>Data notes &amp; limitations</h2><p>Interpret the dashboard within its actual evidence limits</p></div></div><div class="limitation-list"><article><i data-lucide="database"></i><div><strong>Generated demonstration data</strong><p>The currently loaded dataset is synthetic and reproducible, covering 2024-01-01 through 2025-12-31. It is not sourced from a real retailer.</p></div></article><article><i data-lucide="calendar-clock"></i><div><strong>Historical reference, not live operations</strong><p>Forecasts begin after the historical cutoff. The reference forecast period begins in January 2026; it is not presented as a current live forecast.</p></div></article><article><i data-lucide="circle-dollar-sign"></i><div><strong>Currency is unspecified</strong><p>Price, ordering, and holding costs use the source data's numeric units. No real-world currency is defined.</p></div></article><article><i data-lucide="shield-alert"></i><div><strong>Decision support only</strong><p>Forecast and inventory outputs use a modest model and demonstration assumptions. Verify real demand, promotions, lead times, costs, and stock before acting.</p></div></article></div></section>
+</div>
+{% endblock %}

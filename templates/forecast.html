@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block page_content %}
+<section class="page-heading">
+  <div><p class="eyebrow">MODEL-GENERATED DEMAND</p><h1>Demand Forecasting</h1><p class="page-description">Generate a recursive forecast for one existing product-store series.</p></div>
+  <span class="demo-tag"><i data-lucide="clock-3"></i> Historical-cutoff forecast</span>
+</section>
+<section class="panel forecast-controls">
+  <form id="forecast-form" class="forecast-form">
+    <label class="field"><span>Product</span><select id="forecast-product" required><option value="">Loading products…</option></select></label>
+    <label class="field"><span>Store</span><select id="forecast-store" required><option value="">Loading stores…</option></select></label>
+    <label class="field"><span>Forecast horizon</span><select id="forecast-horizon"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+    <button class="button button-primary" id="run-forecast" type="submit"><i data-lucide="sparkles"></i> Generate forecast</button>
+  </form>
+  <p class="form-hint"><i data-lucide="info"></i> Recursive forecasts use prior predictions as lag/rolling inputs. Future promotions default to none. Data cutoff: <b data-cutoff-date>—</b>.</p>
+</section>
+<div class="forecast-result" id="forecast-result" hidden>
+  <section class="kpi-grid kpi-grid-3">
+    <article class="kpi-card"><div class="kpi-top"><span>Total forecast demand</span><i data-lucide="chart-no-axes-combined"></i></div><strong class="kpi-value" id="forecast-total">—</strong><span class="kpi-note" id="forecast-period">—</span></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Daily average</span><i data-lucide="activity"></i></div><strong class="kpi-value" id="forecast-average">—</strong><span class="kpi-note">Predicted units per day</span></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Product / store</span><i data-lucide="map-pin"></i></div><strong class="kpi-value kpi-value-small" id="forecast-pair">—</strong><span class="kpi-note" id="forecast-assumption">No future promotion assumed</span></article>
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>Actual history vs recursive forecast</h2><p>90 recent historical days and selected forecast horizon</p></div><button class="button button-secondary button-small" id="export-forecast" type="button"><i data-lucide="download"></i> Export forecast CSV</button></div><div class="chart-wrap chart-tall"><canvas id="forecast-chart"></canvas></div></section>
+  <section class="panel"><div class="panel-heading"><div><h2>Daily forecast values</h2><p>Each step uses prior predicted demand for subsequent features</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Forecast units</th><th>Promotion</th></tr></thead><tbody id="forecast-table"></tbody></table></div></section>
+</div>
+<div class="loading-state" id="forecast-loading" hidden><span class="spinner"></span> Generating recursive forecast…</div>
+<div class="empty-state" id="forecast-empty">Select a product, store, and horizon to generate a forecast.</div>
+<div class="page-error" id="forecast-error" hidden></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/forecast.js') }}" defer></script>{% endblock %}
