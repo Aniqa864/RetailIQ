@@ -2,7 +2,22 @@
 
 RetailIQ is a local academic demonstration that analyzes historical retail sales, recursively forecasts product-store demand with a Random Forest, and calculates inventory replenishment recommendations. It includes a Flask REST API, a six-page dashboard, and a persistent SQLite database.
 
-The included dataset is reproducible synthetic demonstration data, not data from a real retailer. Model scores and inventory recommendations are illustrative and are not purchasing advice.
+RetailIQ uses a reproducible, programmatically generated synthetic retail dataset containing 36,550 daily sales records across 10 products and 5 stores, covering January 2024 to December 2025. The dataset is generated locally during project setup using a fixed random seed for reproducibility.
+
+Model performance and inventory recommendations are intended for academic demonstration and do not represent real-world retail performance.
+
+## Project Highlights
+
+- 36,550 daily retail sales records
+- 35,150 model-ready observations
+- 10 products across 5 retail stores
+- 7-day, 14-day, and 30-day demand forecasting
+- Random Forest regression with chronological evaluation
+- Approximately 19.9% lower test WAPE compared to the seasonal-naive baseline
+- Automated inventory optimization across 50 product-store combinations
+- Six-page interactive analytics dashboard
+- 54 automated tests passed with zero failures
+- Reproducible data generation and model training
 
 ## Current scope
 
@@ -30,16 +45,63 @@ Objectives:
 
 **Stack:** Python 3.12, Pandas, NumPy, scikit-learn `RandomForestRegressor`, Flask, SQLite (`sqlite3`), Joblib, HTML, CSS, JavaScript, Chart.js, Lucide, and Pytest. No Streamlit or external database server is used.
 
-## Setup
+## Getting Started
 
-Use the existing virtual environment, or create one with Python 3.12:
+### Prerequisites
+
+- Python 3.12
+- Git
+- Windows (for the included startup script)
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/Aniqa864/RetailIQ.git
+cd RetailIQ
+```
+
+### 2. Create a virtual environment and install dependencies
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The project uses Pandas, NumPy, Matplotlib, scikit-learn, Joblib, Flask, and Python's built-in `sqlite3`. Chart.js 4.4.7 and Lucide 0.468.0 are served from `static/vendor/` with their license texts; the dashboard requires no third-party network assets. Run `start.bat` from Windows Explorer or a terminal after the data, model, metrics, and local SQLite database have been prepared.
+### 3. Generate the dataset and train the model
+
+```powershell
+.\.venv\Scripts\python.exe -m src.data_pipeline
+.\.venv\Scripts\python.exe -m src.features
+.\.venv\Scripts\python.exe -m src.train_pipeline
+```
+
+### 4. Initialize the SQLite database
+
+```powershell
+.\.venv\Scripts\python.exe -m src.database
+```
+
+### 5. Launch the application
+
+```powershell
+.\start.bat
+```
+
+Open your browser and navigate to:
+
+http://127.0.0.1:5000/
+
+### 6. Run automated tests (optional)
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Generated datasets, trained models, evaluation reports, and the local SQLite database are intentionally excluded from version control. They can be reproduced using the commands above.
+
+Once the initial setup is complete, subsequent launches only require running `start.bat`.
+
+The dashboard uses locally stored Chart.js and Lucide assets and does not require external CDN access.
 
 ## Architecture
 
@@ -118,7 +180,7 @@ Retail-forecasting/
 
 ## Data pipeline
 
-Run with the included deterministic synthetic dataset (seed `42`, dates `2024-01-01` through `2025-12-31`):
+Generate the deterministic synthetic dataset using the included data pipeline (seed `42`, dates `2024-01-01` through `2025-12-31`):
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.data_pipeline
@@ -365,15 +427,15 @@ py -3.12 -m venv .venv
 
 The first three pipeline commands reproduce the seeded synthetic data, feature dataset, fitted model, metrics, and evaluation reports. To use real data instead, supply a valid CSV with the documented 12-column schema to `src.data_pipeline`; keep private/raw retail data out of source control. The model training command performs one 50-tree fit and can take several seconds. The Flask startup script does not train, generate data, initialize, or reset the database; it checks for missing artifacts and prints the relevant setup commands.
 
-## Team contributions
+## Team Contributions
 
 | Member | Contribution |
 |---|---|
-| Aniqa Sayeed | Data collection, preprocessing, and exploratory data analysis |
-| Sweety Pandey | Feature engineering, model training, and evaluation |
-| Shifa | Inventory optimization, Flask API, and frontend integration |
+| Aniqa Sayeed | Synthetic data generation, data preprocessing, and exploratory data analysis, machine learning |
+| Sweety Pandey | Feature engineering, machine learning model training, and performance evaluation |
+| Shifa | Inventory optimization, Flask API development, and frontend integration |
 
-Institution: Accurate Institute of Management and Technology.
+**Institution:** Accurate Institute of Management and Technology
 
 ## Limitations and future improvements
 
@@ -396,6 +458,12 @@ The measured final test metrics are in the table above. A fresh app factory star
 
 Browser verification covered all six routes and navigation links, analytics filters and empty state, forecast horizons and CSV generation, inventory edits, and evaluation images. The bulk optimization flow was verified using a temporary SQLite database: all 50 pairs completed and were saved after confirmation; statuses were 27 Reorder Required, 21 Healthy Stock, 2 Overstock, and 0 Out of Stock. Inventory quantities were unchanged, and the refreshed Overview showed all 50 pairs evaluated with its charts rendered. At 390×844, the document did not overflow horizontally and the overview chart resized. Chart.js and Lucide rendered with all HTTPS requests blocked; no external resources were requested. The Windows startup script launched the application successfully with debug disabled.
 
-Git is initialized locally with no remote and no commit was created. Generated datasets, models, reports, secrets, and the mutable SQLite file are ignored; see the reproduction commands above. The complete final audit and browser results are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md). Complete request/response shapes and examples are in [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
+## Additional Documentation
+
+- [API Reference](docs/API_REFERENCE.md) — REST API endpoints, request parameters, and response examples.
+- [Test Report](docs/TEST_REPORT.md) — Automated testing, browser verification, and system validation.
+- [Project Status](PROJECT_STATUS.md) — Development phases, implementation details, and final verification.
+
+Generated datasets, trained models, reports, credentials, and mutable SQLite files are excluded from version control to maintain a clean and reproducible repository.
 
 The project remains an academic local demonstration rather than a production deployment.
