@@ -77,7 +77,9 @@ Final automated result: **54 passed, 0 failed** in 13.01 seconds with `.\.venv\S
 
 Status: Complete. README now includes the project problem/objectives, features and stack, architecture and ER diagrams, data schema and source, preprocessing and feature methodology, measured model metrics and baseline, inventory policy/formulas, database schema, API summary, Windows setup and commands, artifact reproduction, limitations, future improvements, and team contributions. Added `docs/API_REFERENCE.md`, `docs/TEST_REPORT.md`, and `start.bat`.
 
-`.gitignore` now excludes virtual environments, caches, secrets, private raw data, reproducible generated data/model/report files, temporary browser exports, and mutable SQLite files. Existing local artifacts were retained. Git was initialized locally with no remote; no commit or push was performed.
+The `.gitignore` excludes virtual environments, caches, secrets, private raw data, reproducible generated data/model/report files, temporary browser exports, and mutable SQLite files.
+
+The project source code, frontend assets, automated tests, and documentation are maintained in the RetailIQ GitHub repository. Generated artifacts remain reproducible through the documented setup pipeline.
 
 ## Final verification commands
 
